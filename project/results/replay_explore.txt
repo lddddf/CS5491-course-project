@@ -1,0 +1,30 @@
+﻿REPLAY of unchanged development-only scripts, run 2026-11-18T19:28:55.8450271+08:00 for reproducibility verification (original stdout was not archived)
+matched pairs 180
+nsc                                rho=+0.96974 tau_m=+0.6222 regrets= 1.941  3.175  1.806  0.089
+d_model*n_layer                    rho=+0.95118 tau_m=+0.6894 regrets= 1.941  0.565  1.806  1.547
+d_model*n_layer*mean_log_ffn       rho=+0.95498 tau_m=+0.6556 regrets= 1.941  0.565  1.806  0.089
+nonembedding_params                rho=+0.96930 tau_m=+0.6000 regrets= 0.000  3.175  1.806  0.089
+projection_params                  rho=+0.96986 tau_m=+0.6000 regrets= 0.000  3.175  1.806  0.089
+nsc*damp^0.8                       rho=+0.95467 tau_m=+0.5222 regrets= 0.000  3.175  1.806  0.133
+nsc*damp^0.9                       rho=+0.97079 tau_m=+0.5889 regrets= 0.000  3.175  1.806  0.133
+nsc*damp^0.95                      rho=+0.97074 tau_m=+0.5778 regrets= 0.000  3.175  1.806  0.089
+nsc*damp^0.98                      rho=+0.97113 tau_m=+0.6000 regrets= 0.000  3.175  1.806  0.089
+nsc*(1+0.1*l/L)                    rho=+0.96985 tau_m=+0.6444 regrets= 1.941  3.175  1.806  0.089
+nsc*(1+0.25*l/L)                   rho=+0.97009 tau_m=+0.6333 regrets= 1.941  3.175  1.806  0.089
+nsc*(1+0.5*l/L)                    rho=+0.97086 tau_m=+0.6333 regrets= 1.941  3.175  1.806  0.089
+nsc*(1+1.0*l/L)                    rho=+0.97101 tau_m=+0.6333 regrets= 1.941  3.175  1.806  0.089
+ffn_composed                       rho=+0.97563 tau_m=+0.6556 regrets= 0.000  3.175  1.806  0.089
+qkv_fused                          rho=+0.97000 tau_m=+0.6111 regrets= 1.941  3.175  1.806  0.089
+block_saturating                   rho=+0.96476 tau_m=+0.6667 regrets= 1.941  0.565  1.806  0.089
+share_weighted                     rho=+0.85338 tau_m=+0.1222 regrets= 0.000  3.175  4.863  0.133
+sum_sqrt_capacity                  rho=+0.87344 tau_m=+0.6556 regrets= 1.941  0.565  1.806  0.089
+mean_cap*L                         rho=+0.96974 tau_m=+0.6222 regrets= 1.941  3.175  1.806  0.089
+pairs 180
+V1 nsc                     rho=+0.96974 tau_m=+0.6222 regrets= 1.941  3.175  1.806  0.089
+V2 compose ffn             rho=+0.97563 tau_m=+0.6556 regrets= 0.000  3.175  1.806  0.089
+V3 compose ffn+vo          rho=+0.97327 tau_m=+0.6556 regrets= 0.000  3.175  1.806  0.089
+V4 compose hidden side     rho=+0.97129 tau_m=+0.5889 regrets= 0.000  3.175  1.806  1.547
+V5 fused qkv + compose     rho=+0.97527 tau_m=+0.6556 regrets= 0.000  3.175  1.806  0.089
+
+-- per-config FFN composition share --
+share min 0.016 median 0.047 max 0.124

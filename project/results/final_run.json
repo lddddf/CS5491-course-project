@@ -1,0 +1,20 @@
+{
+  "split": "final",
+  "command": [
+    "E:\\environment\\python\\python.exe",
+    "D:\\AI project\\nsc-starter\\evaluate.py",
+    "--split",
+    "final",
+    "--student",
+    "D:\\AI project\\project\\code\\cb_nsc.py",
+    "--output",
+    "D:\\AI project\\project\\results\\final_results.json"
+  ],
+  "elapsed_seconds": 0.912337499903515,
+  "python": "3.13.13",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "processor": "Intel64 Family 6 Model 191 Stepping 2, GenuineIntel",
+  "machine": "AMD64",
+  "score_module_sha256": "3d5363d765ed8c20cf43961b2d750ed9ac3d92ea4a052e4a4c4b18ea0940aaab",
+  "output": "results\\final_results.json"
+}

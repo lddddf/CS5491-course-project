@@ -1,0 +1,16 @@
+{
+  "original_nsc": {
+    "cold_ms_median": 3.2299000304192305,
+    "cold_ms_mean": 3.214883990585804,
+    "cold_ms_max": 5.3206998854875565,
+    "warm_ms_per_arch": 2.168526998721063,
+    "panel_100_warm_ms": 216.8526998721063
+  },
+  "cb_nsc": {
+    "cold_ms_median": 3.2196998363360763,
+    "cold_ms_mean": 3.114118000958115,
+    "cold_ms_max": 5.598100135102868,
+    "warm_ms_per_arch": 2.0389149989932775,
+    "panel_100_warm_ms": 203.89149989932775
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "status": "post-hoc diagnostic, development split only",
+  "criterion": "(CI95(drho) contains 0 AND CI95(dtau) contains 0) OR |drho| < 0.005",
+  "equivalence_bound": 0.005,
+  "repeats": 2000,
+  "seed": 20261121,
+  "architectures": 100,
+  "size_controlled_pairs": 180,
+  "scores": {
+    "nsc": {
+      "rho": 0.9697449744974498,
+      "tau_ctrl": 0.6222222222222222
+    },
+    "cb": {
+      "rho": 0.9756255625562557,
+      "tau_ctrl": 0.6555555555555556
+    },
+    "lin": {
+      "rho": 0.9754455445544554,
+      "tau_ctrl": 0.6444444444444445
+    }
+  },
+  "drho_point": 0.00018001800180023064,
+  "dtau_point": 0.011111111111111072,
+  "drho_mean": 0.00020613773085984127,
+  "drho_ci95": [
+    -0.0009124416217449749,
+    0.0015367714592725568
+  ],
+  "dtau_mean": 0.011353851122925519,
+  "dtau_ci95": [
+    0.0,
+    0.06779661016949157
+  ],
+  "contains_zero": {
+    "drho": true,
+    "dtau": true
+  },
+  "verdict": "indistinguishable",
+  "weight_diagnostics": {
+    "ffn_composite_over_linear_min": 1.1886599438608696,
+    "ffn_composite_over_linear_median": 1.2322952262841702,
+    "ffn_composite_over_linear_max": 1.3098871596187673,
+    "total_score_rel_difference_median": 0.02225847453978485,
+    "lambda_d_range": [
+      0.0128,
+      0.1024
+    ]
+  },
+  "final_split_read": false
+}

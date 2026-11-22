@@ -1,0 +1,18 @@
+{
+  "frozen_at_utc": "2026-11-17T13:21:10+00:00",
+  "note": "Development analysis complete: one mechanism (path-composition rule), no tuned hyperparameters. Frozen before the final split.",
+  "score_module": "cb_nsc.py",
+  "score_module_sha256": "3d5363d765ed8c20cf43961b2d750ed9ac3d92ea4a052e4a4c4b18ea0940aaab",
+  "files": {
+    "cb_nsc.py": "3d5363d765ed8c20cf43961b2d750ed9ac3d92ea4a052e4a4c4b18ea0940aaab"
+  },
+  "frozen_choices": {
+    "mechanism": "path-composition rule: add across parallel edges, compose the serial FFN pair",
+    "score": "S_CB = sum_l [3 H_l psi(d, d/H_l; s) + psi(d, d; s) + psi(d, d; s^2 sqrt(f_l))]",
+    "ablation": "S_0  = sum_l [3 H_l psi(d, d/H_l; s) + psi(d, d; s) + 2 psi(d, f_l; s)]",
+    "sigma": 0.02,
+    "quadrature_steps": 512,
+    "hyperparameters": "none tuned; sigma and quadrature fixed by the panel convention",
+    "development_split_used_once": true
+  }
+}
