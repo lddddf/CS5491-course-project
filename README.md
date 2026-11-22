@@ -1,9 +1,6 @@
 # CS5491 — NSC course project
 reproducible code for CB-NSC (composed-branch capacity).
 
-The repository keeps two folders as siblings, because the code resolves the
-course starter through `../nsc-starter`:
-
 - `project/` — score, checks, results, figures, docs, plus the report and the
   proposal (PDF/DOCX).
 - `nsc-starter/` — the course starter, unmodified.
