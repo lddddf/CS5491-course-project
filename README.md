@@ -8,7 +8,7 @@ course starter through `../nsc-starter`:
   proposal (PDF/DOCX).
 - `nsc-starter/` — the course starter, unmodified.
 - `project/README.md` — detailed project notes: the mechanism, headline results
-  and caveats. Read that file for the substance; this page is only the entry point.
+  and caveats. Read that file for the substance
 
 # Run
 
