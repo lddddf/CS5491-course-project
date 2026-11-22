@@ -1,20 +1,18 @@
 # CS5491 — NSC course project
-reproducible code for CB-NSC (composed-branch capacity).
 
-- `project/` — score, checks, results, figures, docs, plus the report and the
-  proposal (PDF/DOCX).
+Reproducible code for CB-NSC (composed-branch capacity).
+
+- `project/` — score, checks, results, figures, docs.
 - `nsc-starter/` — the course starter, unmodified.
-- `project/README.md` — detailed project notes: the mechanism, headline results
-  and caveats. 
+- `project/README.md` — detailed project notes: the mechanism, headline results and caveats.
 
-# Run
+## Run
 
 ```sh
 cd nsc-starter
 python check_starter.py
 python ../project/code/run_split.py --split development
 python ../project/code/verify.py
-```
 
 The score is `project/code/cb_nsc.py` 
 
