@@ -1,4 +1,5 @@
 # CS5491 — NSC course project (Group G024)
+
 Code for the final report *Composed-Branch Capacity for Neural Spectral
 Capacity*. NSC scores an architecture from its specification; this project
 replaces the position-wise FFN term by the capacity of the composed branch map
@@ -28,12 +29,12 @@ python ../project/code/verify.py
 
 | Command (inside `nsc-starter/`) | Writes | Expected output | Runtime |
 |---|---|---|---|
-| `python check_starter.py` | — | starter checks pass |
-| `python ../project/code/run_split.py --split development` | `project/results/development_results.json` | development rho/tau |
-| `python ../project/code/verify.py` | — | `ALL CHECKS PASSED` |
-| `python ../project/code/analyze.py` | `project/results/analysis.json`, tables | ranking and selection |
-| `python ../project/code/mechanism_checks.py` | `project/results/mechanism_checks.json` | 15 checks |
-| `python ../project/code/make_figures.py` | `project/figures/*.png` | two report figures |
+| `python check_starter.py` | — | starter checks pass | < 1 s |
+| `python ../project/code/run_split.py --split development` | `project/results/development_results.json` | development rho/tau | 1.3 s |
+| `python ../project/code/verify.py` | — | `ALL CHECKS PASSED` | 2.7 s |
+| `python ../project/code/analyze.py` | `project/results/analysis.json`, tables | ranking and selection | 1.9 s |
+| `python ../project/code/mechanism_checks.py` | `project/results/mechanism_checks.json` | 15 checks | 126 s |
+| `python ../project/code/make_figures.py` | `project/figures/*.png` | two report figures | 3.3 s |
 
 The six post-hoc analyses (`robustness.py`, `decompose.py`, `sensitivity.py`,
 `inference.py`, `selection_deep.py`, `synthetic_check.py`) are listed with
