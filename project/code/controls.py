@@ -68,6 +68,7 @@ def s_lin(config):
 
 
 def s_cb(config):
+    """Composed score for one configuration."""
     return cb_nsc.score(config)
 
 
@@ -108,11 +109,13 @@ def pair_list(order, adj):
 
 
 def metrics(scores, quality, pairs):
+    """Rank correlation and size-controlled tau-b."""
     return {'rho': correlation(ranks(scores), ranks(quality)),
             'tau_ctrl': pair_summary(scores, quality, pairs)['tau_b']}
 
 
 def bootstrap(order_all, adj, scores_a, scores_b, quality, repeats=REPEATS, seed=SEED):
+    """Paired architecture bootstrap of the score differences."""
     n = len(order_all)
     rng = random.Random(seed)
     drho, dtau = [], []
@@ -133,11 +136,13 @@ def bootstrap(order_all, adj, scores_a, scores_b, quality, repeats=REPEATS, seed
 
 
 def interval(values):
+    """2.5/97.5 percentiles of a bootstrap sample."""
     values = sorted(values)
     return [values[int(0.025 * len(values))], values[int(0.975 * len(values))]]
 
 
 def main():
+    """Run the S_lin control and write results/controls.json."""
     base = os.path.join(STARTER, 'data')
     configs = json.load(open(os.path.join(base, 'architectures.json')))
     resources = json.load(open(os.path.join(base, 'resources.json')))

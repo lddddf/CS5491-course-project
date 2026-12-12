@@ -35,11 +35,13 @@ SIGMA = 0.02
 
 
 def load_json(path):
+    """Load a JSON file from results/."""
     with open(path) as fh:
         return json.load(fh)
 
 
 def write_table(name, header, rows):
+    """Write a table under results/tables as CSV and Markdown."""
     os.makedirs(TABLES, exist_ok=True)
     with open(os.path.join(TABLES, name + '.csv'), 'w', newline='') as fh:
         w = csv.writer(fh)
@@ -58,10 +60,12 @@ def write_table(name, header, rows):
 
 
 def fmt(value, digits=6):
+    """Format a float for a table."""
     return 'n/a' if value is None else f'{value:.{digits}f}'
 
 
 def matched_pairs(keys, configs, resources):
+    """Within-width pairs whose total size ratio is at least 0.90."""
     total = [resources[k]['total'] for k in keys]
     return [(i, j) for i in range(len(keys)) for j in range(i)
             if configs[keys[i]]['d_model'] == configs[keys[j]]['d_model']
@@ -69,6 +73,7 @@ def matched_pairs(keys, configs, resources):
 
 
 def bootstrap_delta(keys, configs, resources, scores_a, scores_b, quality, repeats=2000, seed=20261117):
+    """Architecture-level bootstrap of a rank-statistic difference."""
     n = len(keys)
     rng = random.Random(seed)
     deltas = []
@@ -87,6 +92,7 @@ def bootstrap_delta(keys, configs, resources, scores_a, scores_b, quality, repea
 
 
 def residual_ranks(values, covariate):
+    """Rank residual after a linear fit on log parameters."""
     rv, rx = ranks(values), ranks(covariate)
     mx, my = statistics.mean(rx), statistics.mean(rv)
     num = sum((a - mx) * (b - my) for a, b in zip(rx, rv))
@@ -96,6 +102,7 @@ def residual_ranks(values, covariate):
 
 
 def analyse_split(split, configs, resources, splits, labels):
+    """Compute the ranking, selection and ablation block for one split."""
     keys = splits[split]
     label = 'valid_ppl' if split == 'development' else 'test_ppl'
     ppl = [labels[k][label] for k in keys]
@@ -217,6 +224,7 @@ def analyse_split(split, configs, resources, splits, labels):
 
 
 def main():
+    """Write results/analysis.json and the report tables."""
     configs = load_json(os.path.join(STARTER, 'data', 'architectures.json'))
     resources = load_json(os.path.join(STARTER, 'data', 'resources.json'))
     splits = load_json(os.path.join(STARTER, 'data', 'splits.json'))

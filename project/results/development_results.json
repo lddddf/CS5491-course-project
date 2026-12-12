@@ -6,10 +6,10 @@
   "matched_rule": "same d_model; min(total)/max(total)>=0.90",
   "timing_note": "Wall seconds for one panel; shared MP cache and method order affect timings. Benchmark cold/warm scoring separately for runtime claims.",
   "scoring_seconds": {
-    "original_nsc": 0.22665830003097653,
-    "position_example": 0.002529700053855777,
-    "student": 0.21632659994065762,
-    "ablation": 0.21760959993116558
+    "original_nsc": 0.21404539999639383,
+    "position_example": 0.00237389999529114,
+    "student": 0.1980074999955832,
+    "ablation": 0.20809749999898486
   },
   "ranking": {
     "original_nsc": {

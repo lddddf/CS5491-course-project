@@ -33,11 +33,13 @@ BLUE, ORANGE, GREY = '#1f4e79', '#c55a11', '#7f7f7f'
 
 
 def load(name):
+    """Load the analysis and mechanism-check JSON."""
     with open(os.path.join(RESULTS, name)) as fh:
         return json.load(fh)
 
 
 def fig_mechanism():
+    """Figure 1: closed form vs Monte Carlo and the wiring counterfactual."""
     checks = load('mechanism_checks.json')
     rows = checks['mc_agreement']
     mc = [r['mc_mean'] for r in rows]
@@ -75,6 +77,7 @@ def fig_mechanism():
 
 
 def fig_ranking():
+    """Figure 2: average ranks under both scores."""
     import json as _json
     analysis = load('analysis.json')['development']
     tr = analysis['pair_transitions']
@@ -119,6 +122,7 @@ def fig_ranking():
 
 
 def fig_selection():
+    """Optional selection figure."""
     fig, axes = plt.subplots(1, 2, figsize=(6.4, 2.6), sharey=True)
     for ax, split, title in zip(axes, ('development', 'final'),
                                 ('(a) development', '(b) final')):
@@ -177,6 +181,7 @@ def fig_rank_only():
 
 
 def main():
+    """Build the report figures."""
     os.makedirs(FIGURES, exist_ok=True)
     fig_mechanism()
     fig_ranking()

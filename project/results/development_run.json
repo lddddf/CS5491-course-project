@@ -2,15 +2,15 @@
   "split": "development",
   "command": [
     "E:\\environment\\python\\python.exe",
-    "D:\\AI project\\nsc-starter\\evaluate.py",
+    "D:\\AI project\\code\\nsc-starter\\evaluate.py",
     "--split",
     "development",
     "--student",
-    "D:\\AI project\\project\\code\\cb_nsc.py",
+    "D:\\AI project\\code\\project\\code\\cb_nsc.py",
     "--output",
-    "D:\\AI project\\project\\results\\development_results.json"
+    "D:\\AI project\\code\\project\\results\\development_results.json"
   ],
-  "elapsed_seconds": 0.9196423999965191,
+  "elapsed_seconds": 0.9808484000022872,
   "python": "3.13.13",
   "platform": "Windows-11-10.0.22631-SP0",
   "processor": "Intel64 Family 6 Model 191 Stepping 2, GenuineIntel",

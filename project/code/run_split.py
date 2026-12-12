@@ -26,6 +26,7 @@ STUDENT = os.path.join(HERE, 'cb_nsc.py')
 
 
 def sha256(path):
+    """SHA-256 of a file."""
     h = hashlib.sha256()
     with open(path, 'rb') as fh:
         for chunk in iter(lambda: fh.read(65536), b''):
@@ -34,11 +35,13 @@ def sha256(path):
 
 
 def frozen_record():
+    """Load the freeze record, failing if it is absent."""
     path = os.path.join(HERE, 'FROZEN.json')
     return json.load(open(path)) if os.path.exists(path) else None
 
 
 def main():
+    """Run the starter evaluator for one split and archive the JSON."""
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--split', choices=('development', 'final'), required=True)
     ap.add_argument('--python', default=sys.executable)

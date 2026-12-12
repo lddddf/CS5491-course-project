@@ -88,6 +88,7 @@ def exact_branch_capacity(w1, w2):
 
 
 def mc_branch_capacity(d, f, sigma, trials=400, seed=20261117):
+    """Monte Carlo mean of the branch capacity."""
     rng = random.Random(seed)
     values = []
     for _ in range(trials):
@@ -207,6 +208,7 @@ def check_wide_vs_parallel(d=64, m=128, seed=11):
 
 
 def check_limiting_cases():
+    """Check the f = d and s -> infinity limits."""
     d = 128
     out = {}
     out['sigma_zero_branch'] = cb_nsc.branch_capacity(d, 512, 0.0)
@@ -231,6 +233,7 @@ def check_limiting_cases():
 
 
 def check_layer_order():
+    """Check invariance to layer order."""
     toy = {'d_model': 128, 'n_layer': 2, 'n_head': [4, 4], 'd_inner': [256, 512]}
     rev = {'d_model': 128, 'n_layer': 2, 'n_head': [4, 4], 'd_inner': [512, 256]}
     return {'cb_score_forward': cb_nsc.score(toy), 'cb_score_reverse': cb_nsc.score(rev),
@@ -239,6 +242,7 @@ def check_layer_order():
 
 
 def check_ablation_exactness():
+    """Check that S0 equals the original NSC."""
     configs = json.load(open(os.path.join(STARTER, 'data', 'architectures.json')))
     errors = [abs(cb_nsc.ablation(c) - original_nsc(c)) for c in configs.values()]
     return {'architectures': len(configs), 'max_abs_error': max(errors),
@@ -246,6 +250,7 @@ def check_ablation_exactness():
 
 
 def check_quadrature():
+    """Check Simpson quadrature accuracy."""
     d, f = 128, 512
     base = cb_nsc.branch_capacity(d, f)
     doubled = psi_mp(d, d, SIGMA * SIGMA * math.sqrt(f), steps=1024)
@@ -254,6 +259,7 @@ def check_quadrature():
 
 
 def panel_composition_share():
+    """Share of the score attributable to the FFN terms."""
     configs = json.load(open(os.path.join(STARTER, 'data', 'architectures.json')))
     keys = json.load(open(os.path.join(STARTER, 'data', 'splits.json')))['development']
     shares = [cb_nsc.composition_share(configs[k]) for k in keys]
@@ -472,6 +478,7 @@ def check_score_invariance():
 
 
 def main():
+    """Run every check and write results/mechanism_checks.json."""
     checks = {
         'mc_agreement': check_mc_agreement(),
         'square_identity_and_bound': check_square_identity_and_bound(),

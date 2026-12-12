@@ -21,6 +21,7 @@ SCORE_FILES = ['cb_nsc.py']
 
 
 def sha256(path):
+    """SHA-256 of a file."""
     h = hashlib.sha256()
     with open(path, 'rb') as fh:
         for chunk in iter(lambda: fh.read(65536), b''):
@@ -29,6 +30,7 @@ def sha256(path):
 
 
 def main():
+    """Record the frozen choices and the score-module hash."""
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--note', default='development choices frozen before final split')
     args = ap.parse_args()

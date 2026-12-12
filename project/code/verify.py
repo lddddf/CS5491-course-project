@@ -1,4 +1,4 @@
-﻿"""End-to-end verification of the CB-NSC project folder.
+"""End-to-end verification of the CB-NSC project folder.
 
 Checks, in order:
   1. the supplied starter still passes its own integrity checks,
@@ -34,6 +34,7 @@ FAILURES = []
 
 
 def check(name, condition, detail=''):
+    """Run one named check and record pass/fail."""
     status = 'PASS' if condition else 'FAIL'
     print(f'[{status}] {name}' + (f'  ({detail})' if detail else ''))
     if not condition:
@@ -41,6 +42,7 @@ def check(name, condition, detail=''):
 
 
 def sha256(path):
+    """SHA-256 of a file."""
     h = hashlib.sha256()
     with open(path, 'rb') as fh:
         for chunk in iter(lambda: fh.read(65536), b''):
@@ -49,6 +51,7 @@ def sha256(path):
 
 
 def main():
+    """Run the seven check groups and print a summary."""
     configs = json.load(open(os.path.join(STARTER, 'data', 'architectures.json')))
 
     # 1. starter checks

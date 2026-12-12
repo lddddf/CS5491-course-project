@@ -1,0 +1,144 @@
+{
+  "development": {
+    "components": {
+      "attention": {
+        "rho": 0.9743737458209235,
+        "partial_rho_given_params": 0.949691041235602
+      },
+      "ffn_additive": {
+        "rho": 0.9534953495349535,
+        "partial_rho_given_params": 0.9132028022355441
+      },
+      "ffn_composed": {
+        "rho": 0.9718931893189319,
+        "partial_rho_given_params": 0.9431933204163268
+      },
+      "nsc": {
+        "rho": 0.9697449744974498,
+        "partial_rho_given_params": 0.9401418517359434
+      },
+      "cb": {
+        "rho": 0.9756255625562557,
+        "partial_rho_given_params": 0.9517162942060644
+      },
+      "ffn_delta": {
+        "rho": -0.9454065406540654,
+        "partial_rho_given_params": -0.9010098547631082
+      }
+    },
+    "overlaps": {
+      "rho_ffn_add_vs_attention": 0.9620781842801256,
+      "rho_ffn_comp_vs_attention": 0.9959764893772304,
+      "rho_ffn_delta_vs_attention": -0.9507067401025696,
+      "rho_nsc_vs_cb": 0.984038403840384,
+      "attention_share_of_nsc_median": 0.25790060272671134,
+      "ffn_share_of_nsc_median": 0.7420993972732887
+    },
+    "ols_quality_on_attention_and_ffn": {
+      "b_attention": 0.7958267798886679,
+      "b_ffn": 0.17928983023089312,
+      "r2": 0.9496623464002357
+    },
+    "by_width": [
+      {
+        "d_model": 64,
+        "n": 25,
+        "rho_attention": 0.9640178631379394,
+        "rho_ffn_composed": 0.9807692307692307,
+        "rho_full_cb": 0.9838461538461538
+      },
+      {
+        "d_model": 128,
+        "n": 25,
+        "rho_attention": 0.9205616634992443,
+        "rho_ffn_composed": 0.8923076923076924,
+        "rho_full_cb": 0.9230769230769231
+      },
+      {
+        "d_model": 256,
+        "n": 26,
+        "rho_attention": 0.9543511850884635,
+        "rho_ffn_composed": 0.9343589743589743,
+        "rho_full_cb": 0.9576068376068376
+      },
+      {
+        "d_model": 512,
+        "n": 24,
+        "rho_attention": 0.8607488029281017,
+        "rho_ffn_composed": 0.8965217391304348,
+        "rho_full_cb": 0.8921739130434783
+      }
+    ]
+  },
+  "final": {
+    "components": {
+      "attention": {
+        "rho": 0.9777645763784291,
+        "partial_rho_given_params": 0.9578800611712017
+      },
+      "ffn_additive": {
+        "rho": 0.9506270627062706,
+        "partial_rho_given_params": 0.901743761789417
+      },
+      "ffn_composed": {
+        "rho": 0.9708730873087309,
+        "partial_rho_given_params": 0.9443536918059372
+      },
+      "nsc": {
+        "rho": 0.9659405940594059,
+        "partial_rho_given_params": 0.9324716431597283
+      },
+      "cb": {
+        "rho": 0.9777737773777377,
+        "partial_rho_given_params": 0.9576131623028411
+      },
+      "ffn_delta": {
+        "rho": -0.947986798679868,
+        "partial_rho_given_params": -0.8970668892442003
+      }
+    },
+    "overlaps": {
+      "rho_ffn_add_vs_attention": 0.9605667018094045,
+      "rho_ffn_comp_vs_attention": 0.9957065320523243,
+      "rho_ffn_delta_vs_attention": -0.9560362079853941,
+      "rho_nsc_vs_cb": 0.9841344134413441,
+      "attention_share_of_nsc_median": 0.2640976470456653,
+      "ffn_share_of_nsc_median": 0.7359023529543347
+    },
+    "ols_quality_on_attention_and_ffn": {
+      "b_attention": 1.2907741709297096,
+      "b_ffn": -0.3143476177910562,
+      "r2": 0.9568702584199097
+    },
+    "by_width": [
+      {
+        "d_model": 64,
+        "n": 24,
+        "rho_attention": 0.957391304347826,
+        "rho_ffn_composed": 0.8982608695652174,
+        "rho_full_cb": 0.951304347826087
+      },
+      {
+        "d_model": 128,
+        "n": 26,
+        "rho_attention": 0.9124487537713725,
+        "rho_ffn_composed": 0.9104273504273505,
+        "rho_full_cb": 0.9117948717948718
+      },
+      {
+        "d_model": 256,
+        "n": 27,
+        "rho_attention": 0.8823080548529201,
+        "rho_ffn_composed": 0.887057387057387,
+        "rho_full_cb": 0.8962148962148963
+      },
+      {
+        "d_model": 512,
+        "n": 23,
+        "rho_attention": 0.6590909090909091,
+        "rho_ffn_composed": 0.6393280632411067,
+        "rho_full_cb": 0.6640316205533597
+      }
+    ]
+  }
+}

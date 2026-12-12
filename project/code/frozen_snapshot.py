@@ -28,6 +28,7 @@ import cb_nsc  # noqa: E402
 
 
 def sha256(path):
+    """SHA-256 of a file."""
     h = hashlib.sha256()
     with open(path, 'rb') as fh:
         for chunk in iter(lambda: fh.read(65536), b''):
@@ -36,11 +37,13 @@ def sha256(path):
 
 
 def compute():
+    """Score every archived configuration."""
     configs = json.load(open(os.path.join(STARTER, 'data', 'architectures.json')))
     return {key: cb_nsc.score(cfg) for key, cfg in configs.items()}
 
 
 def main():
+    """Write or check the frozen-score snapshot."""
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--write', action='store_true')
     ap.add_argument('--check', action='store_true')

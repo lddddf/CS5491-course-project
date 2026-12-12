@@ -25,6 +25,7 @@ import cb_nsc  # noqa: E402
 
 
 def main():
+    """Measure cold and warm scoring cost."""
     configs = json.load(open(os.path.join(STARTER, 'data', 'architectures.json')))
     keys = json.load(open(os.path.join(STARTER, 'data', 'splits.json')))['development']
     out = {}
